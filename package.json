@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Curve-based grade letter calculator",
   "scripts": {
-    "minify": "webpack --config webpack.config.js"
+    "minify": "npx --yes esbuild js/*.js --minify --outdir=dist/public/js --out-extension:.js=.min.js"
   },
   "repository": {
     "type": "git",
@@ -15,10 +15,5 @@
   "bugs": {
     "url": "https://github.com/yilmazhasan/grade-letter/issues"
   },
-  "homepage": "https://github.com/yilmazhasan/grade-letter#readme",
-  "devDependencies": {
-    "terser-webpack-plugin": "^5.3.16",
-    "webpack": "^5.105.2",
-    "webpack-cli": "^6.0.1"
-  }
+  "homepage": "https://github.com/yilmazhasan/grade-letter#readme"
 }
