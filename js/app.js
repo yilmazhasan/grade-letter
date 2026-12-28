@@ -468,7 +468,7 @@ function showSampleGrades() {
 }
 
 function showHelp() {
-  $("#helpModal").modal("show");
+  document.getElementById("helpModal").showModal();
 }
 
 function calculateStats() {

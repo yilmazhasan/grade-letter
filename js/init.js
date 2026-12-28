@@ -5,8 +5,4 @@ app.refreshRangesTable = undefined;
 app.refreshChart = undefined;
 app.categoryFreq = {};
 
-$(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-});
-
 window.app = app;

@@ -491,7 +491,7 @@ app = window.app;
             .focus();*/
 		
             var offset = closestHandle.offset();
-            var mouseOverHandle = !$(event.target).parents().andSelf().is('.ui-slider-handle');
+            var mouseOverHandle = !$(event.target).parents().addBack().is('.ui-slider-handle');
             this._clickOffset = mouseOverHandle ? {
                 left: 0, 
                 top: 0
