@@ -9,6 +9,15 @@ $(function () {
   app.refreshRangesTable();
   app.refreshSlider(app.typeNames, app.handles);
 
+  // Redraw the slider and re-grade after a range is added or removed
+  function rangesChanged() {
+    app.refreshSlider(app.typeNames, app.handles); // also sorts app.handles
+    app.letterSet = app.handles.map(x => x.type.toUpperCase());
+    if ($('#input').val().trim()) {
+      app.input_changed();
+    }
+  }
+
   // Add a new grade range
   $('.slider-controller button.add').click(function (e) {
     e.preventDefault();
@@ -26,7 +35,7 @@ $(function () {
 
     app.typeNames[name] = name;
     app.handles.push({ value: val, type: name });  // fixed: was bare `handles` global
-    app.refreshOutput();
+    rangesChanged();
     return false;
   });
 
@@ -40,7 +49,7 @@ $(function () {
       return false;
     }
     $slider.slider('removeHandle', activeId);
-    app.refreshOutput();
+    rangesChanged();
     return false;
   });
 

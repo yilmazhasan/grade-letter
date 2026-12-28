@@ -70,7 +70,8 @@ app = window.app;
             // add slider wrapper
             //$('<div class="wrapper"></div>').appendTo(this.element);
             
-            // add tick wrapper
+            // add tick wrapper (_init runs again on every refresh)
+            this.element.children('.ticks').remove();
             $('<div class="ticks"></div>').appendTo(this.element);
 
             // TODO
